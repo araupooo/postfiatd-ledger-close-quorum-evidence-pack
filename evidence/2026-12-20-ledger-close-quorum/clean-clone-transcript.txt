@@ -1,0 +1,135 @@
+$ git clone <staged pack> && cd evidence/2026-12-20-ledger-close-quorum
+$ python3 harness/model.py
+HARNESS PASS: all cases passed
+{
+  "cases": [
+    {
+      "actual": {
+        "100/100": 67,
+        "100/80": 60,
+        "35/35": 24
+      },
+      "case": "quorum_thresholds",
+      "expected": {
+        "100/100": 67,
+        "100/80": 60,
+        "35/35": 24
+      },
+      "pass": true
+    },
+    {
+      "actual": [
+        "stalled-below-quorum",
+        "closed"
+      ],
+      "case": "below_quorum_validations",
+      "expected": [
+        "stalled-below-quorum",
+        "closed"
+      ],
+      "pass": true
+    },
+    {
+      "actual": "stalled-below-quorum",
+      "case": "stalled_close",
+      "expected": "stalled-below-quorum",
+      "pass": true
+    },
+    {
+      "actual": {
+        "entries": 5,
+        "unique": 3
+      },
+      "case": "duplicate_validations",
+      "expected": {
+        "entries": 5,
+        "unique": 3
+      },
+      "pass": true
+    },
+    {
+      "actual": [
+        "current",
+        "stale",
+        "expired-set"
+      ],
+      "case": "stale_expired_validations",
+      "expected": [
+        "current",
+        "stale",
+        "expired-set"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "one-side-closes",
+        "both-close-unsafe"
+      ],
+      "case": "split_validations",
+      "expected": [
+        "one-side-closes",
+        "both-close-unsafe"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "rpcAMENDMENT_BLOCKED",
+        "ok"
+      ],
+      "case": "amendment_blocked",
+      "expected": [
+        "rpcAMENDMENT_BLOCKED",
+        "ok"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        10,
+        20,
+        30,
+        60,
+        90,
+        120
+      ],
+      "case": "close_time_resolutions",
+      "expected": [
+        10,
+        20,
+        30,
+        60,
+        90,
+        120
+      ],
+      "pass": true
+    },
+    {
+      "actual": {
+        "early": 180,
+        "local": 180,
+        "set_expires": 600,
+        "wall": 300
+      },
+      "case": "validation_timing_windows_s",
+      "expected": {
+        "early": 180,
+        "local": 180,
+        "set_expires": 600,
+        "wall": 300
+      },
+      "pass": true
+    }
+  ],
+  "overall_pass": true
+}
+exit:0
+$ sha256sum -c MANIFEST.sha256
+REPORT.md: OK
+INDEX.md: OK
+harness/model.py: OK
+logs/harness.json: OK
+logs/harness.log: OK
+CLEAN CLONE PASS (local staged clone; CI repeats from public repo at exact commit)
+--- manifest regenerated after transcript to cover it; CI verifies final manifest from public clean clone ---
